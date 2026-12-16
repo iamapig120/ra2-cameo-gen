@@ -285,6 +285,30 @@
             margin-bottom: 12px;
         }
 
+        .mo-badges-group {
+            width: 240px;
+            margin-bottom: 12px;
+            padding: 8px 10px;
+            border: 1px solid #b30000;
+            background: #160000;
+        }
+
+        .mo-badges-title {
+            font-size: 14px;
+            margin-bottom: 8px;
+            line-height: 18px;
+        }
+
+        .mo-badges-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 8px;
+        }
+
+        .mo-badges-grid .label-item {
+            margin-bottom: 0;
+        }
+
         a:link,
         a:visited,
         a:hover,
@@ -357,6 +381,27 @@
                 <input type="checkbox" name="enable_rating_sign" id="EnableRatingSign" /><label
                     for="EnableRatingSign">显示升级图示</label>
             </p>
+            <div class="mo-badges-group">
+                <p class="mo-badges-title">心灵终结标识</p>
+                <div class="mo-badges-grid">
+                    <p class="label-item">
+                        <input type="checkbox" name="enable_detect_sign" id="EnableDetectSign" /><label
+                            for="EnableDetectSign">反隐</label>
+                    </p>
+                    <p class="label-item">
+                        <input type="checkbox" name="enable_amphib_sign" id="EnableAmphibSign" /><label
+                            for="EnableAmphibSign">两栖</label>
+                    </p>
+                    <p class="label-item">
+                        <input type="checkbox" name="enable_hero_sign" id="EnableHeroSign" /><label
+                            for="EnableHeroSign">英雄</label>
+                    </p>
+                    <p class="label-item">
+                        <input type="checkbox" name="enable_antispy_sign" id="EnableAntiSpySign" /><label
+                            for="EnableAntiSpySign">反间谍</label>
+                    </p>
+                </div>
+            </div>
             <p class="label-item" id="EnableCameoColor_P">
                 <input type="checkbox" name="enable_cameo_color" id="EnableCameoColor" /><label
                     for="EnableCameoColor">使用原版色盘</label>
