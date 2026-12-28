@@ -46,6 +46,7 @@ const RgbQuant = require('rgbquant')
     badge_amphib: newImg('badge_amphib.png'),
     badge_hero: newImg('badge_hero.png'),
     badge_antispy: newImg('badge_antispy.png'),
+    badge_fake: newImg('badge_fake.png'),
     user_select: undefined,
     user_select_legacy: undefined,
   }
@@ -144,12 +145,20 @@ const RgbQuant = require('rgbquant')
     control.addEventListener('input', previewImage)
   }
   ResetImage.addEventListener('click', resetImage)
-  EnableHeroSign.addEventListener('change', () => {
-    if (EnableHeroSign.checked) EnableAntiSpySign.checked = false
-  })
-  EnableAntiSpySign.addEventListener('change', () => {
-    if (EnableAntiSpySign.checked) EnableHeroSign.checked = false
-  })
+  for (const control of [EnableDetectSign, EnableAmphibSign, EnableHeroSign, EnableAntiSpySign, EnableFakeSign]) {
+    control.addEventListener('change', () => {
+      if (control === EnableHeroSign && EnableHeroSign.checked) {
+        EnableAntiSpySign.checked = false
+      } else if (control === EnableAntiSpySign && EnableAntiSpySign.checked) {
+        EnableHeroSign.checked = false
+      }
+      const image = resourcesIMG.user_select || resourcesIMG.image
+      ImageStatus.textContent = (image.naturalWidth || image.width)
+        ? (image.naturalWidth || image.width) + ' × ' + (image.naturalHeight || image.height) + '；调整后请点击绘制图像。'
+        : '调整后请点击绘制图像。'
+      invalidateImage()
+    })
+  }
   resourcesIMG.image.addEventListener('load', previewImage)
   if (resourcesIMG.image.complete) previewImage()
 
@@ -205,6 +214,7 @@ const RgbQuant = require('rgbquant')
     const enableAmphibSign = EnableAmphibSign.checked
     const enableHeroSign = EnableHeroSign.checked
     const enableAntiSpySign = EnableAntiSpySign.checked && !enableHeroSign
+    const enableFakeSign = EnableFakeSign.checked
     const enableCameoColor = EnableCameoColor.checked
     const enableReadyText = EnableReadyText.checked
 
@@ -394,6 +404,9 @@ const RgbQuant = require('rgbquant')
       ctx.drawImage(resourcesIMG.badge_hero, 0, 0, 60, 48)
     } else if (enableAntiSpySign) {
       ctx.drawImage(resourcesIMG.badge_antispy, 0, 0, 60, 48)
+    }
+    if (enableFakeSign) {
+      ctx.drawImage(resourcesIMG.badge_fake, 0, 0, 60, 48)
     }
 
     if (enableCameoColor || (isSHP && !isRAW)) {
