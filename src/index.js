@@ -42,6 +42,11 @@ const RgbQuant = require('rgbquant')
     lighter: newImg('cameo_lighter.png'),
     outer: newImg('cameo_outer.png'),
     ready: newImg('ready_text.png'),
+    badge_detect: newImg('badge_detect.png'),
+    badge_amphib: newImg('badge_amphib.png'),
+    badge_hero: newImg('badge_hero.png'),
+    badge_antispy: newImg('badge_antispy.png'),
+    badge_fake: newImg('badge_fake.png'),
     user_select: undefined,
     user_select_legacy: undefined,
   }
@@ -140,6 +145,20 @@ const RgbQuant = require('rgbquant')
     control.addEventListener('input', previewImage)
   }
   ResetImage.addEventListener('click', resetImage)
+  for (const control of [EnableDetectSign, EnableAmphibSign, EnableHeroSign, EnableAntiSpySign, EnableFakeSign]) {
+    control.addEventListener('change', () => {
+      if (control === EnableHeroSign && EnableHeroSign.checked) {
+        EnableAntiSpySign.checked = false
+      } else if (control === EnableAntiSpySign && EnableAntiSpySign.checked) {
+        EnableHeroSign.checked = false
+      }
+      const image = resourcesIMG.user_select || resourcesIMG.image
+      ImageStatus.textContent = (image.naturalWidth || image.width)
+        ? (image.naturalWidth || image.width) + ' × ' + (image.naturalHeight || image.height) + '；调整后请点击绘制图像。'
+        : '调整后请点击绘制图像。'
+      invalidateImage()
+    })
+  }
   resourcesIMG.image.addEventListener('load', previewImage)
   if (resourcesIMG.image.complete) previewImage()
 
@@ -191,6 +210,11 @@ const RgbQuant = require('rgbquant')
   const getIconCanvas = ({ isSHP = false, isRAW = false } = {}) => {
     const enableFullEnglishName = EnableFullEnglishName.checked
     const enableRatingSign = EnableRatingSign.checked
+    const enableDetectSign = EnableDetectSign.checked
+    const enableAmphibSign = EnableAmphibSign.checked
+    const enableHeroSign = EnableHeroSign.checked
+    const enableAntiSpySign = EnableAntiSpySign.checked && !enableHeroSign
+    const enableFakeSign = EnableFakeSign.checked
     const enableCameoColor = EnableCameoColor.checked
     const enableReadyText = EnableReadyText.checked
 
@@ -369,6 +393,20 @@ const RgbQuant = require('rgbquant')
 
     if (enableRatingSign) {
       ctx.drawImage(resourcesIMG.sp_sign, 0, 0, 60, 48)
+    }
+    if (enableDetectSign) {
+      ctx.drawImage(resourcesIMG.badge_detect, 0, 0, 60, 48)
+    }
+    if (enableAmphibSign) {
+      ctx.drawImage(resourcesIMG.badge_amphib, 0, 0, 60, 48)
+    }
+    if (enableHeroSign) {
+      ctx.drawImage(resourcesIMG.badge_hero, 0, 0, 60, 48)
+    } else if (enableAntiSpySign) {
+      ctx.drawImage(resourcesIMG.badge_antispy, 0, 0, 60, 48)
+    }
+    if (enableFakeSign) {
+      ctx.drawImage(resourcesIMG.badge_fake, 0, 0, 60, 48)
     }
 
     if (enableCameoColor || (isSHP && !isRAW)) {
